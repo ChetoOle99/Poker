@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700;800&display=swap');
+
+:root{
+  --primary-font: 'Quicksand', sans-serif;
+
+  --table-w: 990px;
+  --table-h: 640px;
+
+  --card-w: 70px;
+  --card-h: 98px;
+
+  --bg: #0f172a;
+  --table: #0b4b2a;
+  --table-edge: #072d19;
+  --text: #e5e7eb;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--primary-font);
+  background: var(--bg);
+  color: var(--text);
+}
+
+header{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px 8px;
+}
+
+.header-title-container{
+  display: flex;
+  justify-content: center;
+}
+
+.header-status-info-container{
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.current-status{
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.header-button-container{
+  display: flex;
+  justify-content: center;
+}
+
+.game-play-button-container{
+  width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Buttons */
+#newHandBtn{
+  appearance: none;
+  background-color: transparent;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  color: #e5e7eb;
+  cursor: pointer;
+  display: inline-block;
+  font-family: var(--primary-font);
+  font-size: 16px;
+  font-weight: 800;
+  padding: 12px 18px;
+  width: 100%;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+#newHandBtn:hover{
+  background-color: rgba(229,231,235,0.10);
+  transform: translateY(-1px);
+}
+
+.street-buttons{
+  display: flex;
+  gap: 10px;
+}
+
+.street-btn{
+  flex: 1;
+  appearance: none;
+  background-color: rgba(229,231,235,0.08);
+  border: 2px solid rgba(229,231,235,0.55);
+  border-radius: 12px;
+  color: #e5e7eb;
+  cursor: pointer;
+  font-family: var(--primary-font);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 10px 12px;
+  transition: transform 200ms ease, background-color 200ms ease, opacity 200ms ease;
+}
+
+.street-btn:hover:not([disabled]){
+  background-color: rgba(229,231,235,0.14);
+  transform: translateY(-1px);
+}
+
+.street-btn[disabled]{
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+main{
+  display: flex;
+  justify-content: center;
+  padding: 18px 16px 28px;
+}
+
+.table{
+  position: relative;
+  width: min(var(--table-w), 100%);
+  height: var(--table-h);
+  border-radius: 260px;
+  background: radial-gradient(circle at center, #0c6b3b 0%, var(--table) 55%, #08351f 100%);
+  border: 10px solid var(--table-edge);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+
+.dealer{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 440px;
+  /* height: 200px; */
+  height: 190px;
+  border-radius: 18px;
+  /*border: 2px dashed rgba(229,231,235,0.6); replaced with oval solid white line */
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 12px;
+}
+/* Solid white oval track around the board */
+.board-oval{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+ /* width: 760px;
+  height: 310px; */
+  /* TIGHTER OVAL */
+  width: 520px;
+  height: 270px;
+
+  border: 3px solid rgba(229,231,235,0.95);
+  border-radius: 999px;
+
+  pointer-events: none;
+  z-index: 2;
+}
+/*
+.board-oval{
+  width: 620px;
+  height: 270px;
+  border-width: 3px;
+} */
+
+.dealer-label{
+  font-weight: 900;
+  letter-spacing: 1px;
+  opacity: 0.95;
+}
+
+/* Single moving dealer button that sits on the oval */
+.dealer-button{
+  position: absolute;
+
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+
+  background: radial-gradient(circle at 30% 30%, #fde68a, #fbbf24);
+  border: 2px solid #92400e;
+
+  color: #111827;
+  font-weight: 900;
+  font-size: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 6px 12px rgba(0,0,0,0.35),
+    inset 0 2px 3px rgba(255,255,255,0.35);
+
+  z-index: 6; /* above the oval and table */
+}
+
+.community{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.burn-info{
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+/* Seat container */
+.seat{
+  position: absolute;
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.seat-label{
+  font-weight: 900;
+  font-size: 0.95rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dealer button "chip" */
+/*.dealer-chip{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #111827;
+  font-weight: 900;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+}*/
+.dealer-chip{
+  position: absolute;
+  top: 26px;
+  right: -10px;
+
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+
+  background: radial-gradient(circle at 30% 30%, #fde68a, #fbbf24);
+  border: 2px solid #92400e;
+
+  color: #111827;
+  font-weight: 900;
+  font-size: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 6px 12px rgba(0,0,0,0.35),
+    inset 0 2px 3px rgba(255,255,255,0.35);
+
+  z-index: 5;
+}
+
+
+.hand{
+  display: flex;
+  gap: 10px;
+}
+
+/* Card */
+.card{
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid rgba(17,24,39,0.25);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.25);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 8px 8px 6px;
+}
+
+.card.red{
+  color: #b91c1c;
+}
+
+.card-top{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.card-suit-big{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.card-bottom{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-weight: 900;
+  font-size: 0.95rem;
+  transform: rotate(180deg);
+}
+
+/* Empty placeholders */
+.card-slot,
+.community-slot{
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 12px;
+  border: 2px dashed rgba(229,231,235,0.55);
+  background: rgba(15,23,42,0.15);
+}
+
+/* Seat layout */
+/* .seat-1 { left: 50%; top: 6%; transform: translateX(-50%); }
+.seat-2 { left: 74%; top: 14%; transform: translateX(-50%); }
+.seat-3 { left: 90%; top: 38%; transform: translateX(-50%); }
+.seat-4 { left: 78%; top: 70%; transform: translateX(-50%); }
+.seat-5 { left: 50%; top: 82%; transform: translateX(-50%); }
+.seat-6 { left: 22%; top: 70%; transform: translateX(-50%); }
+.seat-7 { left: 10%; top: 38%; transform: translateX(-50%); }
+.seat-8 { left: 26%; top: 14%; transform: translateX(-50%); }
+.seat-9 { left: 50%; top: 28%; transform: translateX(-50%); } */
+
+/* Seat layout */
+/* .seat-1 { left: 58%; top: 5%;  transform: translateX(-50%); }
+.seat-2 { left: 78%; top: 14%; transform: translateX(-50%); }
+.seat-3 { left: 92%; top: 40%; transform: translateX(-50%); }
+.seat-4 { left: 80%; top: 72%; transform: translateX(-50%); }
+.seat-5 { left: 50%; top: 84%; transform: translateX(-50%); }
+.seat-6 { left: 20%; top: 72%; transform: translateX(-50%); }
+.seat-7 { left: 8%;  top: 40%; transform: translateX(-50%); }
+.seat-8 { left: 22%; top: 14%; transform: translateX(-50%); } */
+
+/* Moved Seat 9 "after Seat 8" in the ring, between Seat 8 and Seat 1 */
+/*.seat-9 { left: 42%; top: 5%;  transform: translateX(-50%); } */
+
+/* Seat layout – widened top arc for better spacing */
+.seat-1 { left: 62%; top: 4%;  transform: translateX(-50%); }
+.seat-2 { left: 82%; top: 16%; transform: translateX(-50%); }
+.seat-3 { left: 90%; top: 42%; transform: translateX(-50%); }
+.seat-4 { left: 78%; top: 70%; transform: translateX(-50%); }
+.seat-5 { left: 50%; top: 78%; transform: translateX(-50%); }
+.seat-6 { left: 22%; top: 70%; transform: translateX(-50%); }
+.seat-7 { left: 10%;  top: 42%; transform: translateX(-50%); }
+.seat-8 { left: 18%; top: 16%; transform: translateX(-50%); }
+
+/* Top-left seat pushed left to separate from Seat 1 */
+.seat-9 { left: 38%; top: 4%;  transform: translateX(-50%); }
+
+
+@media (max-width: 720px){
+  :root{
+    --card-w: 58px;
+    --card-h: 82px;
+  }
+
+  .table{
+    height: 520px;
+    border-radius: 220px;
+  }
+
+  .seat{
+    width: 170px;
+  }
+
+  .dealer{
+    width: 360px;
+    height: 180px;
+  }
+
+  .current-status{
+    font-size: 1rem;
+  }
+
+  .game-play-button-container{
+    width: 100%;
+    max-width: 520px;
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texas Hold'em Dealer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="header-title-container">
+      <h1>Texas Hold'em — 9 Seats</h1>
+    </div>
+
+    <div class="header-status-info-container">
+      <p class="current-status">
+        Click “New Hand” to shuffle and deal. Then reveal Flop/Turn/River.
+      </p>
+    </div>
+
+    <div class="header-button-container">
+      <div class="game-play-button-container">
+        <button id="dealerDrawBtn" class="street-btn">Dealer Draw</button>
+        <!-- <button id="newHandBtn" class="play-game" disabled>New Hand</button> -->
+        <button id="newHandBtn" class="play-game">New Hand</button>
+        <div class="street-buttons">
+          <button id="flopBtn" class="street-btn" disabled>Flop</button>
+          <button id="turnBtn" class="street-btn" disabled>Turn</button>
+          <button id="riverBtn" class="street-btn" disabled>River</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="table" aria-label="Poker table">
+      <div class="dealer" aria-label="Dealer / Board">
+        <div class="dealer-label">BOARD</div>
+
+        <div class="community" aria-label="Community cards">
+          <div class="community-slot" data-comm="1"></div>
+          <div class="community-slot" data-comm="2"></div>
+          <div class="community-slot" data-comm="3"></div>
+          <div class="community-slot" data-comm="4"></div>
+          <div class="community-slot" data-comm="5"></div>
+        </div>
+
+        <div class="burn-info" aria-label="Burn info">
+          Burned: <span id="burnCount">0</span>
+        </div>
+      </div>
+      <!-- White oval track around the board (solid line) -->
+      <div class="board-oval" aria-hidden="true"></div>
+
+      <!-- One dealer button that moves around the oval -->
+      <div id="dealerButton" class="dealer-button" hidden>D</div>
+
+      <!-- 9 seats around the dealer -->
+      <div class="seat seat-1" id="seat-1">
+        <div class="seat-label">Seat 1</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-2" id="seat-2">
+        <div class="seat-label">Seat 2</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-3" id="seat-3">
+        <div class="seat-label">Seat 3</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-4" id="seat-4">
+        <div class="seat-label">Seat 4</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-5" id="seat-5">
+        <div class="seat-label">Seat 5</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-6" id="seat-6">
+        <div class="seat-label">Seat 6</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-7" id="seat-7">
+        <div class="seat-label">Seat 7</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-8" id="seat-8">
+        <div class="seat-label">Seat 8</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+
+      <div class="seat seat-9" id="seat-9">
+        <div class="seat-label">Seat 9</div>
+        <div class="hand">
+          <div class="card-slot" data-card="1"></div>
+          <div class="card-slot" data-card="2"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
